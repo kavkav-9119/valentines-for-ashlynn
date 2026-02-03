@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #ff4d6d;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .start {
+      background-color: #ff4d6d;
+      color: white;
+    }
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+    .no {
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <!-- Start Screen -->
+  <div class="card" id="startScreen">
+    <h1>Hi Ashlynn 💖</h1>
+    <p>Tap Start to see a surprise and hear a song just for you!</p>
+    <button class="start" onclick="startValentine()">Start 💘</button>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="music" loop>
+    <source src="Understand-Keshi.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function startValentine() {
+      // Play music
+      var music = document.getElementById('music');
+      music.play();
+
+      // Show Valentine card
+      document.getElementById('startScreen').innerHTML = `
+        <h1>Hi Ashlynn 💖</h1>
+        <p>
+          While you’re ending your day and I’m just starting mine,<br>
+          there’s one day I really want us to share,<br>
+          no matter the time zone.
+        </p>
+        <p><strong>So I wanted to ask…</strong><br>
+          Will you be my Valentine this year?
+        </p>
+        <button class="yes" onclick="yesClicked()">Yes 💘</button>
+        <button class="no" onmouseover="moveButton(this)">No 😢</button>
+        <p style="margin-top:20px;">— From Kavkav</p>
+      `;
+    }
+
+    function yesClicked() {
+      document.getElementById('startScreen').innerHTML = `
+        <div style="text-align:center; font-family: Arial;">
+          <h1 style="color:#ff4d6d;">You just made my day Mwaa🫶🏻🫶🏻</h1>
+          <p>Happy Valentine’s, Ashlynn 🫶🏻🫶🏻</p>
+          <p>— Kavkav</p>
+        </div>
+      `;
+    }
+
+    function moveButton(button) {
+      button.style.position = "absolute";
+      button.style.top = Math.random() * 80 + "%";
+      button.style.left = Math.random() * 80 + "%";
+    }
+  </script>
+</body>
+</html>
